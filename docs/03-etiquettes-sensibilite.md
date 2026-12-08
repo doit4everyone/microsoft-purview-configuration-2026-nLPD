@@ -212,7 +212,7 @@ Vous allez créer 7 étiquettes dans cet ordre exact, du moins sensible au plus 
 | --- | --- | --- | --- | --- | --- |
 | 1 | 1 - Public | Vert | Non | Tous | Toute personne qui y a accès |
 | 2 | 2 - Interne | Bleu | Non | Tous | Classification indicative : sans chiffrement, l’étiquette n’empêche pas une personne qui obtient le fichier de l’ouvrir. L’accès dépend des permissions du site |
-| 3 | 6 - Transmission-Externe | Orange | Non | Membres RH, Finances ou Direction, appliquée manuellement sur le document à transmettre | Selon les permissions SharePoint et le lien nominatif du destinataire. Aucune restriction d’accès RMS |
+| 3 | 6 - Transmission-Externe | Gris anthracite (Charcoal) | Non | Membres RH, Finances ou Direction, appliquée manuellement sur le document à transmettre | Selon les permissions SharePoint et le lien nominatif du destinataire. Aucune restriction d’accès RMS |
 | 4 | 3a - Direction - Site (conteneur) | Violet | Non : étiquette de conteneur, sans chiffrement possible. Elle applique des paramètres au site et au groupe (privé, pas d’invités, partage interne) | Site Direction uniquement | Selon les membres du site Direction |
 | 5 | 3b - Direction - Documents (fichiers) | Violet | Oui | Membres de la Direction | GRP-Direction-Purview + Admin |
 | 6 | 4 - RH-Confidentiel | Bordeaux | Oui | Membres RH et Direction (et auto-étiquetage, Partie 3) | GRP-RH-Purview + GRP-Direction-Purview + Admin |
@@ -324,7 +324,7 @@ Rôle : étiquette de transit sans chiffrement. Sa protection repose sur les mar
 | **N°** | **Étape** | **Action** |
 | --- | --- | --- |
 | **1** | **Navigation** | Purview → Protection des données → Étiquettes de confidentialité → **+ Créer une étiquette** |
-| **2** | **Page 1 : Détails** | Nom : **6 - Transmission-Externe** │ Description utilisateurs : Document préparé pour transmission externe. En appliquant cette étiquette, vous confirmez être autorisé à transmettre ce document, après avoir vérifié son contenu et son destinataire. │ Description admin : Étiquette transit sans chiffrement, marquages visuels seuls. │ Couleur : **Orange** → **Suivant** |
+| **2** | **Page 1 : Détails** | Nom : **6 - Transmission-Externe** │ Description utilisateurs : Document préparé pour transmission externe. En appliquant cette étiquette, vous confirmez être autorisé à transmettre ce document, après avoir vérifié son contenu et son destinataire. │ Description admin : Étiquette transit sans chiffrement, marquages visuels seuls. │ Couleur : **gris anthracite** (Charcoal dans le portail en anglais) → **Suivant** |
 | **3** | **Page 2 : Portée** | Cochez **Fichiers et autres ressources de données** et **Groupes et sites** │ Décochez Courriers et Réunions → **Suivant** |
 | **ℹ️** | **Groupes et sites :** cette portée sert uniquement à appliquer l’étiquette au site Transmission externe comme repère visuel (encadré « Marquer le site » ci-dessous). Sans elle, l’étiquette n’apparaît pas dans le Centre d’administration SharePoint. Elle n’a aucun effet sur les fichiers. |
 | **4** | **Page 3 : Paramètres de protection** | Cochez uniquement **Appliquer le marquage de contenu** │ Ne cochez pas Contrôler l’accès (pas de chiffrement) → **Suivant** |
@@ -466,7 +466,9 @@ Purview → Protection des données → Explorateurs → Explorateur de contenu.
 
 **⚠️ ATTENTION nLPD :** tout document contenant des données personnelles (nom + coordonnées + fonction) relève de la nLPD (art. 5 let. a), même sans AVS ni IBAN. Les contrats de prestation avec personnes physiques nominatives, les listes de clients, les correspondances juridiques entrent dans cette catégorie et doivent être étiquetés manuellement avec l’étiquette « 2 - Interne » au minimum. Si le document est à usage exclusif de la Direction, appliquez « 3b - Direction - Documents ».
 
-**Niveau 3 : classifieurs entraînables (Trainable Classifiers)** (M365 E5 uniquement, non disponibles avec Business Premium + Purview Suite)
+**Niveau 3 : classifieurs entraînables (Trainable Classifiers), non utilisés dans ce guide**
+
+> ℹ️ **LICENCE À VÉRIFIER :** la description de service Microsoft Purview rattache les classifieurs entraînables à Microsoft 365 E5 et à Microsoft Purview Suite, sans citer explicitement la déclinaison Purview Suite for Microsoft 365 Business Premium (qui n’y est pas non plus citée pour l’étiquetage automatique, pourtant utilisé dans ce guide). Dans le tenant de test, la page Classifieurs pouvant être formés affiche 114 classifieurs intégrés publiés et le bouton de création. Avant un usage en production, faites confirmer les droits par votre revendeur.
 
 Microsoft propose des classifieurs entraînables capables de reconnaître des types de documents (contrats, factures, documents RH) sans pattern technique. Le modèle est entraîné sur 50 à 200 exemples de votre propre corpus documentaire. Une fois entraîné, il détecte et étiquette automatiquement les contrats de maintenance, les rapports de clôture, les évaluations, sans intervention humaine. C’est la solution industrielle pour les volumes importants (plusieurs milliers de documents).
 
@@ -477,7 +479,7 @@ Microsoft propose des classifieurs entraînables capables de reconnaître des ty
 | Immédiat | Étiquetage obligatoire actif : flux futur maîtrisé | **✅ Fait** |
 | Semaines 1-2 | Content Explorer → identifier les documents non étiquetés par site | 1 jour |
 | Semaines 2-4 | Campagne manuelle ciblée par département sur le stock critique | 2-3 jours |
-| Phase 2 | Trainable Classifiers si volume > 5 000 documents (M365 E5 requis, non disponible avec Business Premium) | 2-4 semaines |
+| Phase 2 | Classifieurs entraînables si volume > 5 000 documents (droits de licence à confirmer, voir ci-dessus) | 2 à 4 semaines |
 
 **ℹ️ INFO :** pour le POC, concentrez-vous sur les sites Direction, RH et Finances. Un document mal placé dans SharePoint (ex : contrat commercial dans le site Finances) ne sera jamais auto-étiqueté correctement. Le bon emplacement SharePoint est le premier niveau de gouvernance documentaire. Le bon site avant la bonne étiquette.
 

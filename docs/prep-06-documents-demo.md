@@ -92,7 +92,7 @@ Document de référence technique interne.
 
 ## 6.2 Procédure de dépôt dans SharePoint
 
-1. Décompressez le fichier FICHIERS_DEMO_AXONIX.zip sur votre PC. Vous obtenez un dossier avec les 18 fichiers.
+1. Décompressez le fichier FICHIERS_DEMO_AXONIX.zip sur votre PC. Vous obtenez un dossier de 18 fichiers : les 17 documents des tableaux ci-dessus, et le fichier 09_Script_SQL_axonix_db.sql. Ce dernier est un script qui crée une base de données fictive Azure SQL (axonix_db : clients, employés avec salaires, projets, tickets, factures). Il n’est pas utilisé par le guide Purview : ne le déposez pas dans SharePoint.
 
 2. Ouvrez le site SharePoint de destination dans votre navigateur (ex : https://demo.sharepoint.com/sites/RH).
 
