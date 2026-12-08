@@ -24,7 +24,7 @@ lang: fr
  table { width: 100%; display: table; margin: 20px 0; }
 </style>
 
-[← Retour à l'index](../)
+[← Retour à l’index](../)
 
 # Partie 1 : Création du tenant Microsoft 365
 
@@ -38,7 +38,7 @@ Le tenant est votre espace privatif dans le cloud Microsoft. Toute la configurat
 
 3. Dans « Créez votre compte », entrez une adresse email personnelle temporaire.
 
-4. Microsoft vous attribue un domaine temporaire : demo.onmicrosoft.com, acceptez-le.
+4. Microsoft vous attribue un domaine temporaire (demo.onmicrosoft.com) : acceptez-le.
 
 5. Notez précieusement : admin@demo.onmicrosoft.com et son mot de passe.
 
@@ -46,7 +46,7 @@ Le tenant est votre espace privatif dans le cloud Microsoft. Toute la configurat
 
 7. Entrez vos informations de paiement et finalisez la commande.
 
-> **✅ CONSEIL** Pour un POC, le domaine demo.onmicrosoft.com suffit, vous n'avez pas besoin de configurer un domaine demo.ch réel, cependant pour le guide Purview on utilisera le domaine demo.ch. Si vous souhaitez utiliser un vrai domaine, ajoutez-le dans admin.microsoft.com > Paramètres > Domaines après la création du tenant.
+> **✅ CONSEIL :** pour un POC, le domaine demo.onmicrosoft.com suffit : vous n’avez pas besoin de configurer un domaine réel. Le guide Purview utilise toutefois le domaine demo.ch dans ses exemples. Si vous souhaitez utiliser un vrai domaine, ajoutez-le dans admin.microsoft.com → Paramètres → Domaines après la création du tenant.
 
 ## 1.2 Ajouter les licences Purview Suite
 
@@ -54,16 +54,16 @@ Purview Suite est une licence complémentaire à Business Premium. Elle est indi
 
 1. Connectez-vous sur https://admin.microsoft.com avec votre compte admin.
 
-2. Dans le menu gauche, cliquez sur Facturation > Acheter des services.
+2. Dans le menu gauche, cliquez sur Facturation → Acheter des services.
 
 3. Cherchez « Microsoft Purview Suite » dans la barre de recherche.
 
-4. Achetez autant de licences que d'utilisateurs qui vont tester Purview (15 minimum).
+4. Achetez autant de licences que d’utilisateurs qui vont tester Purview (15 minimum).
 
-5. Cliquez sur Acheter. La licence apparaît dans Facturation > Vos produits.
+5. Cliquez sur Acheter. La licence apparaît dans Facturation → Vos produits.
 
-> **⚠️ ATTENTION : NE PAS OUBLIER D'ATTRIBUER LA LICENCE** Acheter la licence ne suffit pas. Vous devez l'attribuer à chaque utilisateur. L'attribution se fait automatiquement si vous la cochez lors de la création des comptes (Partie 2). Un utilisateur sans licence Purview Suite ne pourra pas utiliser les étiquettes chiffrées ni l'auto-labelling.
+> **⚠️ ATTENTION : NE PAS OUBLIER D’ATTRIBUER LA LICENCE :** acheter la licence ne suffit pas. Vous devez l’attribuer à chaque utilisateur. L’attribution se fait automatiquement si vous la cochez lors de la création des comptes (Partie 2). Un utilisateur sans licence Purview Suite ne pourra pas utiliser les étiquettes chiffrées ni l’auto-labelling.
 
 ---
 
-[← Préparation : Vue d'ensemble et prérequis](prep-00-vue-ensemble.html) | [Préparation : Création des groupes Entra ID →](prep-02-groupes-entra-id.html)
+[← Préparation : Vue d’ensemble et prérequis](prep-00-vue-ensemble.html) | [Préparation : Création des groupes Entra ID →](prep-02-groupes-entra-id.html)

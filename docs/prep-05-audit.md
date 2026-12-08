@@ -1,6 +1,6 @@
 ---
-title: "Préparation : Activer l'audit Microsoft 365 | Configuration Microsoft Purview 2026"
-description: "Vérifier et activer l'audit Microsoft 365 (Unified Audit Log), première étape requise par le guide Purview."
+title: "Préparation : Activer l’audit Microsoft 365 | Configuration Microsoft Purview 2026"
+description: "Vérifier et activer l’audit Microsoft 365 (Unified Audit Log), première étape requise par le guide Purview."
 lang: fr
 ---
 <style>
@@ -24,35 +24,34 @@ lang: fr
  table { width: 100%; display: table; margin: 20px 0; }
 </style>
 
-[← Retour à l'index](../)
+[← Retour à l’index](../)
 
-# Partie 5 : Activer l'audit Microsoft 365
+# Partie 5 : Activer l’audit Microsoft 365
 
-L'activation de l'audit est la première étape du guide Microsoft Purview (Partie 0 du guide). Elle est placée ici car elle doit être activée le plus tôt possible. Les logs ne sont enregistrés qu'à partir du moment où l'audit est actif.
+L’activation de l’audit est l’une des premières étapes du guide Microsoft Purview (section 1.5). Elle est placée ici car elle doit être activée le plus tôt possible. Les logs ne sont enregistrés qu’à partir du moment où l’audit est actif.
 
-> **⚠️ ACTIVEZ L'AUDIT MAINTENANT - PAS PLUS TARD** Les logs d'audit ne sont pas rétroactifs. Tout ce qui se passe avant l'activation n'est pas enregistré. Le guide Purview vérifie que l'audit est actif dès sa Partie 0. Si ce n'est pas fait, certaines sections ne fonctionneront pas.
+> **⚠️ ACTIVEZ L’AUDIT MAINTENANT : PAS PLUS TARD :** les logs d’audit ne sont pas rétroactifs. Tout ce qui se passe avant l’activation n’est pas enregistré. Le guide Purview vérifie que l’audit est actif dès sa Partie 1. Si ce n’est pas fait, certaines sections ne fonctionneront pas.
 
-## 5.1 Vérifier et activer l'audit
+## 5.1 Vérifier et activer l’audit
 
 1. Allez sur https://purview.microsoft.com.
 
 2. Dans le menu gauche, cherchez Audit et cliquez dessus.
 
-3. Si vous voyez un bouton bleu « Démarrer l'enregistrement des activités utilisateur et admin », cliquez dessus.
+3. Si vous voyez un bouton bleu « Démarrer l’enregistrement des activités utilisateur et admin », cliquez dessus.
 
-4. Si vous voyez « L'enregistrement est activé », rien à faire, l'audit est déjà actif.
+4. Si vous voyez « L’enregistrement est activé » : rien à faire, l’audit est déjà actif.
 
 5. Attendez quelques minutes et rafraîchissez la page pour confirmer que le statut est Activé.
 
-> **✅ VÉRIFICATION POWERSHELL (OPTIONNEL)** Pour confirmer l'activation via PowerShell :
+> **✅ VÉRIFICATION POWERSHELL (OPTIONNEL) :** pour confirmer l’activation via PowerShell :
 
+```powershell
 Connect-ExchangeOnline
-
 Get-AdminAuditLogConfig | Select-Object UnifiedAuditLogIngestionEnabled
-
-`# Résultat attendu : True`
-
+# Résultat attendu : True
 Disconnect-ExchangeOnline -Confirm:$false
+```
 
 ---
 

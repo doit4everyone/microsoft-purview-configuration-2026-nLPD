@@ -1,6 +1,6 @@
 ---
 title: "Partie 3 : Auto-labelling (étiquetage automatique) | Configuration Microsoft Purview 2026"
-description: "Configurer l'étiquetage automatique des données sensibles (AVS, IBAN, données médicales) dans Microsoft Purview : politique d'auto-labelling, mode simulation et vérification des résultats."
+description: "Configurer l’étiquetage automatique des données sensibles (AVS, IBAN, données médicales) dans Microsoft Purview : politique d’auto-labelling, mode simulation et vérification des résultats."
 lang: fr
 ---
 <style>
@@ -28,21 +28,21 @@ lang: fr
 
 # Partie 3 : Auto-labelling (étiquetage automatique)
 
-## 3.1 Comprendre l'auto-labelling
+## 3.1 Comprendre l’auto-labelling
 
-L’auto-labelling analyse les contenus de manière asynchrone en arrière-plan dans SharePoint, OneDrive et Exchange. Cette analyse dépend des capacités du service et peut prendre un certain temps, elle n’est ni immédiate ni garantie à un instant donné. Si Purview détecte un numéro AVS correspondant aux conditions configurées (type d’information, niveau de confiance, seuil), il peut appliquer automatiquement le label RH-Confidentiel. Après évaluation par le service, la couverture doit être vérifiée via le mode simulation avant activation.
+L’auto-labelling analyse les contenus de manière asynchrone en arrière-plan dans SharePoint, OneDrive et Exchange. Cette analyse dépend des capacités du service et peut prendre un certain temps ; elle n’est ni immédiate ni garantie à un instant donné. Si Purview détecte un numéro AVS correspondant aux conditions configurées (type d’information, niveau de confiance, seuil), il peut appliquer automatiquement l’étiquette 4 - RH-Confidentiel. Après évaluation par le service, la couverture doit être vérifiée via le mode simulation avant activation.
 
 | **Type** | **Comment ça marche** | **Avec Purview Suite** |
 | --- | --- | --- |
-| Auto-labelling client | Appliqué quand l'utilisateur ouvre le doc dans Word/Excel, suggestion visible dans la barre d'état | ✅ Configuré en section 2.4, étape 8 |
-| Auto-labelling service (côté serveur) | Purview analyse automatiquement les fichiers SharePoint et OneDrive de manière asynchrone, selon les capacités du service et les emplacements configurés. Cette analyse n’est ni instantanée ni garantie exhaustive à un instant donné. | ✅ C'est l'objet de cette partie |
+| Auto-labelling client | Appliqué quand l’utilisateur modifie le document dans Word, Excel ou Outlook | ✅ Configuré en section 2.4 (étiquette 4, étapes 12 à 16) |
+| Auto-labelling service (côté serveur) | Purview analyse automatiquement les fichiers SharePoint et OneDrive de manière asynchrone, selon les capacités du service et les emplacements configurés. Cette analyse n’est ni instantanée ni garantie exhaustive à un instant donné. | ✅ C’est l’objet de cette partie |
 
-## 3.2 Créer la politique d'auto-labelling
+## 3.2 Créer la politique d’auto-labelling
 
-Vous allez créer deux stratégies distinctes, une par étiquette cible car l’interface Purview associe un label unique à chaque stratégie.
+Vous allez créer deux stratégies distinctes, une par étiquette cible, car l’interface Purview associe un label unique à chaque stratégie.
 Accès : Purview → Protection des données → Stratégies → Stratégies d’étiquetage automatique → + Créer une stratégie d’étiquetage automatique.
 
-**⚠️ Séquence recommandée :** les SITs personnalisés **AVS-Suisse** et **Medical-RH-Suisse** créés en section 2.3bis sont utilisés directement ci-dessous. Attendez la propagation (15–30 min) avant de continuer.
+**⚠️ Séquence recommandée :** les SIT personnalisés **AVS-Suisse** et **Medical-RH-Suisse** créés en section 2.3bis sont utilisés directement ci-dessous. Attendez la propagation (15 à 30 minutes) avant de continuer.
 
 Stratégie 1 : Détection AVS et données médicales → 4 - RH-Confidentiel
 
@@ -52,17 +52,31 @@ Faites défiler la liste des catégories → sélectionnez Personnaliser → Sui
 
 **Étape 2 : Nommer votre stratégie**
 
-Nom : **Auto-Label-RH-Sensible** | Description : Détecte automatiquement les numéros AVS et données médicales dans SharePoint, OneDrive et Exchange. → **Suivant. Étape 3 : Choisir une étiquette à appliquer automatiquement**
+Nom : **Auto-Label-RH-Sensible** | Description : Détecte automatiquement les numéros AVS et données médicales dans SharePoint (sauf Finances et Transmission externe), OneDrive et Exchange. → **Suivant**
 
-Cliquez sur choisir une étiquette → sélectionnez 4 : RH-Confidentiel → Appliquer → **Suivant.** ⚠️ Étape critique : l’étiquette choisie ici s’appliquera à tout document détecté par les règles de cette stratégie.
+**Étape 3 : Choisir une étiquette à appliquer automatiquement**
+
+Cliquez sur Choisir une étiquette → sélectionnez 4 - RH-Confidentiel → Appliquer → **Suivant.** ⚠️ Étape critique : l’étiquette choisie ici s’appliquera à tout document détecté par les règles de cette stratégie.
 
 **Étape 4 : Unités d’administration**
 
-Laissez sur Répertoire complet → **Suivant. Étape 5 : Choisir les emplacements**
+Laissez sur Répertoire complet → **Suivant**
 
-Activez les trois emplacements : Courrier Exchange (Tous utilisateurs et groupes), Sites SharePoint : Modifier → Exclure → saisir https://demo.sharepoint.com/sites/Transmissionexterne → + → Terminé (ce site est géré par DLP dédiée, l’étiquette 4 - RH-Confidentiel ne doit pas s’y appliquer automatiquement), Comptes OneDrive (Tous utilisateurs et groupes). Azure Storage : laisser désactivé. Cliquez sur **Suivant. Étape 6 : Configurer des règles**
+**Étape 5 : Choisir les emplacements**
 
-Sélectionnez Règles communes → **Suivant. Étape 7 : Définir des règles (+ Nouvelle règle) *Règle 1 : AVS suisse :*** Nom : Règle-AVS-Suisse | Le contenu contient → Nom du groupe : Règle-AVS-Suisse → +Ajouter → Types d’infos confidentielles → tapez AVS-Suisse → sélectionnez AVS-Suisse | Confiance moyenne | Nombre d’instances min : 1 → **Enregistrer. *Règle 2 : Médical :*** Nom : **Règle-Medical** → Le contenu contient → Nom du groupe : Règle-Medical | Opérateur du groupe : N’importe lequel de ces éléments (OU).
+Activez les trois emplacements : Courrier Exchange (Tous utilisateurs et groupes), Sites SharePoint : Modifier → Exclure → saisir https://demo.sharepoint.com/sites/Finances → + → saisir https://demo.sharepoint.com/sites/Transmissionexterne → + → Terminé, Comptes OneDrive (Tous utilisateurs et groupes). Le site Transmission externe est exclu parce qu’il est géré par une DLP dédiée : l’étiquette 4 - RH-Confidentiel ne doit pas s’y appliquer automatiquement. Le site Finances est exclu parce qu’il est traité par la stratégie 2 (voir l’encadré « Pourquoi cloisonner les stratégies par site » ci-dessous). Azure Storage : laisser désactivé. Cliquez sur **Suivant**
+
+**Étape 6 : Configurer des règles**
+
+Sélectionnez Règles communes → **Suivant**
+
+**Étape 7 : Définir des règles**
+
+Créez deux règles avec + Nouvelle règle.
+
+*Règle 1 : AVS suisse.* Nom : **Règle-AVS-Suisse** | Le contenu contient → Nom du groupe : Règle-AVS-Suisse → + Ajouter → Types d’infos confidentielles → tapez AVS-Suisse → sélectionnez AVS-Suisse | Confiance moyenne | Nombre d’instances min : 1 → **Enregistrer**.
+
+*Règle 2 : Médical.* Nom : **Règle-Medical** → Le contenu contient → Nom du groupe : Règle-Medical | Opérateur du groupe : N’importe lequel de ces éléments (OU).
 
 **Condition unique :** + Ajouter → Types d’infos confidentielles → tapez et sélectionnez : **Medical-RH-Suisse** | Confiance : Moyenne | min : 2. → **Enregistrer**.
 
@@ -70,7 +84,7 @@ Sélectionnez Règles communes → **Suivant. Étape 7 : Définir des règles (+
 
 Une fois les 2 règles créées, cliquez sur Suivant.
 
-**Étape 8 : Paramètres d’étiquette supplémentaire**
+**Étape 8 : Paramètres d’étiquette supplémentaires**
 
 Cochez uniquement : Tous les emplacements (préversion) : remplace les étiquettes de priorité inférieure sur tous les emplacements. Laissez décoché : Emails uniquement et Appliquer le chiffrement aux e-mails reçus en dehors de votre organisation. Cliquez sur Suivant.
 
@@ -84,15 +98,48 @@ Vérifiez le résumé et cliquez sur Créer une stratégie.
 
 Stratégie 2 : Détection IBAN → 5 - Finances-Confidentiel
 
-Répétez exactement les étapes 1 à 10 avec les adaptations suivantes :
+Créez une nouvelle stratégie (étape 1 identique : Personnaliser → Suivant), puis configurez-la ainsi. Ne recopiez pas les emplacements de la stratégie 1 : ils sont différents.
 
-**Étape 2 :** Nom : Auto-Label-Finances-IBAN | Description : Détecte automatiquement les IBAN dans SharePoint, OneDrive et Exchange.
+**Étape 2 : Nommer votre stratégie**
 
-**Étape 3 :** Étiquette : 5 - Finances-Confidentiel.
+Nom : **Auto-Label-Finances-IBAN** | Description : Détecte automatiquement les IBAN dans les documents du site Finances. → **Suivant**
 
-**Étape 7 :** Une seule règle : Nom : Règle-IBAN | Nom du groupe : Règle-IBAN | Type sensible : IBAN (International Banking Account Number) | Confiance élevée | min 1 | Enregistrer.
+**Étape 3 : Choisir une étiquette à appliquer automatiquement**
 
-> 🚨 **IMPORTANT :** Démarrez toujours en mode simulation. Vérifiez les résultats dans l’onglet Éléments correspondants de chaque stratégie avant d’activer. Les délais d’analyse varient de quelques heures à plusieurs jours selon la taille du tenant.
+Cliquez sur Choisir une étiquette → sélectionnez 5 - Finances-Confidentiel → Appliquer → **Suivant**.
+
+**Étape 4 : Unités d’administration**
+
+Laissez sur Répertoire complet → **Suivant**.
+
+**Étape 5 : Choisir les emplacements**
+
+Activez uniquement **Sites SharePoint** : Modifier → Inclure → saisir https://demo.sharepoint.com/sites/Finances → + → Terminé. Laissez **désactivés** Courrier Exchange, Comptes OneDrive et Azure Storage. → **Suivant**
+
+**Étape 6 : Configurer des règles**
+
+Sélectionnez Règles communes → **Suivant**.
+
+**Étape 7 : Définir des règles**
+
+Une seule règle : Nom : **Règle-IBAN** | Le contenu contient → Nom du groupe : Règle-IBAN → + Ajouter → Types d’infos confidentielles → **International Banking Account Number (IBAN)** | Confiance élevée | Nombre d’instances min : 1 → **Enregistrer** → **Suivant**.
+
+**Étapes 8 à 10 :** identiques à la stratégie 1 (Tous les emplacements coché, mode simulation, Créer une stratégie).
+
+> ℹ️ **POURQUOI CLOISONNER LES STRATÉGIES PAR SITE :** si deux stratégies d’étiquetage automatique détectent le même document, Purview applique l’étiquette de priorité la plus élevée, et une étiquette appliquée automatiquement peut être remplacée par une étiquette de priorité supérieure. Ici, l’étiquette 5 - Finances-Confidentiel (ordre 7) est au-dessus de l’étiquette 4 - RH-Confidentiel (ordre 6). Sans cloisonnement, le registre du personnel du site RH (fichier 14 : numéros AVS et IBAN) recevrait l’étiquette Finances, et les membres RH ne pourraient plus l’ouvrir. Le cloisonnement limite l’endroit où chaque stratégie regarde ; à l’intérieur de ce périmètre, ce sont toujours les SIT qui décident : un document du site RH sans AVS ni donnée médicale ne reçoit aucune étiquette automatique. Répartition retenue :
+>
+> | **Stratégie** | **SharePoint** | **Exchange / OneDrive** |
+> | --- | --- | --- |
+> | Auto-Label-RH-Sensible (AVS, médical → 4) | Tous les sites sauf Finances et Transmission externe | Tous |
+> | Auto-Label-Finances-IBAN (IBAN → 5) | Site Finances uniquement | Désactivés |
+>
+> La stratégie RH reste ainsi un filet de sécurité : un document contenant des numéros AVS déposé par erreur sur l’Intranet ou le site Communication reçoit l’étiquette 4.
+>
+> ⚠️ **Le cloisonnement ne concerne que les stratégies côté service.** Les conditions d’auto-étiquetage configurées directement dans l’étiquette 4 (Partie 2, étapes 12 à 16) s’appliquent dans Word, Excel et Outlook, quel que soit le site. Un document sans étiquette du site Finances ou Direction contenant un numéro AVS peut donc recevoir l’étiquette 4 lors de son édition : les membres Finances perdraient alors l’accès à ce document ; la Direction le conserve, puisqu’elle figure dans l’étiquette 4. Vérifiez ce cas lors des tests, et placez les documents contenant des numéros AVS dans le site RH.
+>
+> ⚠️ **Risque résiduel assumé :** un IBAN hors du site Finances ne reçoit pas d’étiquette automatique. La politique DLP de la section 4.2 (règle Bloquer-IBAN-Externe) le bloque néanmoins lors d’un envoi ou d’un partage externe depuis Exchange, SharePoint, OneDrive ou Teams ; sur le site Transmission externe, il est surveillé sans blocage (section 4.3). En revanche, un IBAN déposé sur l’Intranet reste lisible par les collaborateurs internes, sans chiffrement. Ce compromis est volontaire : un IBAN seul est moins sensible qu’un numéro AVS ou une donnée médicale.
+
+> 🚨 **IMPORTANT :** démarrez toujours en mode simulation. Vérifiez les résultats dans l’onglet Éléments correspondants de chaque stratégie avant d’activer. Les délais d’analyse varient de quelques heures à plusieurs jours selon la taille du tenant.
 
 ## 3.3 Vérifier les résultats de simulation
 
@@ -102,18 +149,18 @@ Une fois la simulation terminée (délai variable selon le tenant), voici commen
 
 2. Vous voyez le statut : En cours de simulation ou Simulation terminée.
 
-3. Cliquez sur Afficher les résultats de simulation, vous voyez la liste des fichiers qui auraient reçu un label.
+3. Cliquez sur Afficher les résultats de simulation : vous voyez la liste des fichiers qui auraient reçu une étiquette.
 
-4. Vérifiez que vos documents RH (11 à 16) et Finances (17, 18) apparaissent dans la liste.
+4. Vérifiez la répartition attendue : Auto-Label-RH-Sensible doit lister les documents RH 11 à 16, y compris le fichier 14 (AVS et IBAN). Auto-Label-Finances-IBAN doit lister les fichiers 17 et 18, et **ne doit pas** lister le fichier 14 : c’est la preuve que le cloisonnement par site fonctionne.
 
-5. Si un fichier attendu manque → vérifiez qu'il est bien uploadé dans SharePoint et que le site est inclus dans les emplacements de la stratégie.
+5. Si un fichier attendu manque → vérifiez qu’il est bien uploadé dans SharePoint et que le site est inclus dans les emplacements de la stratégie.
 
-6. Si des fichiers inattendus apparaissent → augmentez le niveau de confiance (de Moyen à Haute) dans les règles.
+6. Si des fichiers inattendus apparaissent → augmentez le niveau de confiance (de moyen à élevé) dans les règles.
 
 7. Une fois satisfait → cliquez sur Activer la stratégie.
 
-> ✅ **CONSEIL :** Pour votre lab : les fichiers 11_Contrat_Travail, 13_Fiches_Salaire, 14_Registre_Personnel, 17_Grand_Livre doivent obligatoirement apparaître dans les résultats. S'ils manquent, ils ne sont probablement pas encore uploadés dans SharePoint.
+> ✅ **CONSEIL :** dans votre lab, les fichiers 11_Contrat_Travail, 13_Fiches_Salaire, 14_Registre_Personnel, 17_Grand_Livre doivent obligatoirement apparaître dans les résultats. S’ils manquent, ils ne sont probablement pas encore uploadés dans SharePoint.
 
 ---
 
-[← Partie 2 : Les Étiquettes de sensibilité (Labels)](03-etiquettes-sensibilite.html) | [Partie 4 : Politiques DLP (Data Loss Prevention) →](05-politiques-dlp.html)
+[← Partie 2 : Les étiquettes de sensibilité (labels)](03-etiquettes-sensibilite.html) | [Partie 4 : Politiques DLP (Data Loss Prevention) →](05-politiques-dlp.html)

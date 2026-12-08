@@ -24,7 +24,7 @@ lang: fr
  table { width: 100%; display: table; margin: 20px 0; }
 </style>
 
-[← Retour à l'index](../)
+[← Retour à l’index](../)
 
 # Partie 2 : Création des groupes Entra ID
 
@@ -34,7 +34,7 @@ Ces groupes servent à gérer les accès SharePoint. Ils doivent être créés e
 
 1. Connectez-vous sur https://admin.microsoft.com.
 
-2. Dans le menu gauche, cliquez sur Équipes et groupes > Groupes actifs.
+2. Dans le menu gauche, cliquez sur Équipes et groupes → Groupes actifs.
 
 3. Cliquez sur + Ajouter un groupe.
 
@@ -49,71 +49,69 @@ Ces groupes servent à gérer les accès SharePoint. Ils doivent être créés e
 | GRP-Finances | Équipe Finances et Comptabilité | finance1, finance2 |
 | GRP-Standards | Utilisateurs standards | standard1 à standard8 |
 
-> **ℹ️ CONSEIL : AJOUTER LES MEMBRES PLUS TARD** Vous pouvez créer les groupes maintenant (vides) et ajouter les membres après avoir créé les comptes utilisateurs (Partie 3). Pour ajouter un membre : Groupes actifs > cliquez sur le groupe > onglet Membres > + Ajouter des membres.
+> **ℹ️ CONSEIL : AJOUTER LES MEMBRES PLUS TARD :** vous pouvez créer les groupes maintenant (vides) et ajouter les membres après avoir créé les comptes utilisateurs (Partie 3). Pour ajouter un membre : Groupes actifs → cliquez sur le groupe → onglet Membres → + Ajouter des membres.
 
 ## 2.2 Créer les 3 groupes mail-enabled pour Purview
 
-Ces groupes sont techniquement différents des précédents. Ils doivent être créés via PowerShell dans Exchange Online, le portail web ne permet pas de créer ce type de groupe directement.
+Ces groupes sont techniquement différents des précédents. Ils doivent être créés via PowerShell dans Exchange Online : le portail web ne permet pas de créer ce type de groupe directement.
 
-> **⚠️ POURQUOI POWERSHELL EST OBLIGATOIRE ICI** Les groupes de sécurité standard du portail web ne sont pas mail-enabled. Azure RMS (moteur de chiffrement de Purview) ne reconnaît que les groupes qui ont une adresse email. PowerShell est le seul moyen de créer ces groupes mail-enabled dans un tenant cloud pur. **Toutes les manipulations en PowerShell pour Exchange Online sont à faire sur un poste local en PowerShell 5.x. Le Cloud Shell supporte mal ce module**.
+> **⚠️ POURQUOI POWERSHELL EST OBLIGATOIRE ICI :** les groupes de sécurité standard du portail web ne sont pas mail-enabled. Azure RMS (moteur de chiffrement de Purview) ne reconnaît que les groupes qui ont une adresse email. PowerShell est le seul moyen de créer ces groupes mail-enabled dans un tenant cloud pur. **Toutes les manipulations en PowerShell pour Exchange Online sont à faire sur un poste local en PowerShell 5.x. Le Cloud Shell supporte mal ce module**.
 
 ### Étape 1 : Installer le module Exchange Online PowerShell
 
-Ouvrez PowerShell en administrateur (clic droit sur l'icône PowerShell > Exécuter en tant qu'administrateur).
+Ouvrez PowerShell en administrateur (clic droit sur l’icône PowerShell → Exécuter en tant qu’administrateur).
 
+```powershell
 Install-Module -Name ExchangeOnlineManagement -Force -AllowClobber
+```
 
 ### Étape 2 : Se connecter à Exchange Online
 
+```powershell
 Connect-ExchangeOnline
+```
 
-→ Une fenêtre de connexion Microsoft s'ouvre. Connectez-vous avec votre compte admin.
+→ Une fenêtre de connexion Microsoft s’ouvre. Connectez-vous avec votre compte admin.
 
 ### Étape 3 : Créer les 3 groupes
 
 Remplacez demo.ch par votre domaine réel si différent.
 
+```powershell
 New-DistributionGroup -Name "GRP-Direction-Purview" -Alias "grp-direction-purview" -Type Security -PrimarySmtpAddress "grp-direction-purview@demo.ch"
-
 New-DistributionGroup -Name "GRP-RH-Purview" -Alias "grp-rh-purview" -Type Security -PrimarySmtpAddress "grp-rh-purview@demo.ch"
-
 New-DistributionGroup -Name "GRP-Finances-Purview" -Alias "grp-finances-purview" -Type Security -PrimarySmtpAddress "grp-finances-purview@demo.ch"
+```
 
 ### Étape 4 : Ajouter les membres
 
 Répétez pour chaque membre de chaque groupe. Remplacez les adresses email par les vôtres.
 
-`# GRP-Direction-Purview`
-
+```powershell
+# GRP-Direction-Purview
 Add-DistributionGroupMember -Identity "GRP-Direction-Purview" -Member "direction1@demo.ch"
-
 Add-DistributionGroupMember -Identity "GRP-Direction-Purview" -Member "direction2@demo.ch"
-
 Add-DistributionGroupMember -Identity "GRP-Direction-Purview" -Member "direction3@demo.ch"
 
-`# GRP-RH-Purview`
-
+# GRP-RH-Purview
 Add-DistributionGroupMember -Identity "GRP-RH-Purview" -Member "rh1@demo.ch"
-
 Add-DistributionGroupMember -Identity "GRP-RH-Purview" -Member "rh2@demo.ch"
 
-`# GRP-Finances-Purview`
-
+# GRP-Finances-Purview
 Add-DistributionGroupMember -Identity "GRP-Finances-Purview" -Member "finance1@demo.ch"
-
 Add-DistributionGroupMember -Identity "GRP-Finances-Purview" -Member "finance2@demo.ch"
+```
 
 ### Étape 5 : Vérifier et se déconnecter
 
+```powershell
 Get-DistributionGroupMember "GRP-Direction-Purview"
-
 Get-DistributionGroupMember "GRP-RH-Purview"
-
 Get-DistributionGroupMember "GRP-Finances-Purview"
-
 Disconnect-ExchangeOnline -Confirm:$false
+```
 
-> **✅ VÉRIFICATION DANS LE PORTAIL** Allez dans Entra ID (entra.microsoft.com) > Groupes. Les 3 groupes GRP-*-Purview doivent apparaître avec une icône enveloppe (mail-enabled). Si vous ne les voyez pas dans l'instant, attendez 2 à 5 minutes, la synchronisation prend un peu de temps.
+> **✅ VÉRIFICATION DANS LE PORTAIL :** allez dans Entra ID (entra.microsoft.com) → Groupes. Les 3 groupes GRP-*-Purview doivent apparaître avec une icône enveloppe (mail-enabled). Si vous ne les voyez pas immédiatement, attendez 2 à 5 minutes : la synchronisation prend un peu de temps.
 
 ---
 

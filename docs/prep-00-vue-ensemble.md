@@ -1,6 +1,6 @@
 ---
-title: "Préparation : Vue d'ensemble et prérequis | Configuration Microsoft Purview 2026"
-description: "Vue d'ensemble du POC Microsoft Purview : tenant cloud, 15 utilisateurs, 7 groupes de sécurité, 5 sites SharePoint, audit Microsoft 365. Comptes nécessaires et liste des utilisateurs à créer."
+title: "Préparation : Vue d’ensemble et prérequis | Configuration Microsoft Purview 2026"
+description: "Vue d’ensemble du POC Microsoft Purview : tenant cloud, 15 utilisateurs, 7 groupes de sécurité, 6 sites SharePoint, audit Microsoft 365. Comptes nécessaires et liste des utilisateurs à créer."
 lang: fr
 ---
 <style>
@@ -24,29 +24,29 @@ lang: fr
  table { width: 100%; display: table; margin: 20px 0; }
 </style>
 
-[← Retour à l'index](../)
+[← Retour à l’index](../)
 
-> **✅ À LIRE EN PREMIER** Ce document est la SEULE étape à réaliser avant de commencer le guide : Configuration Microsoft Purview (2026). Il ne couvre que la mise en place du tenant, des comptes, des groupes et des sites SharePoint. Une fois ce document terminé et toutes les cases cochées, passez directement au guide Purview.
+> **✅ À LIRE EN PREMIER :** ce document est la seule étape à réaliser avant de commencer le guide Configuration Microsoft Purview (2026). Il ne couvre que la mise en place du tenant, des comptes, des groupes et des sites SharePoint. Une fois ce document terminé et toutes les cases cochées, passez directement au guide Purview.
 
-# Partie 0 : Vue d'ensemble et prérequis
+# Partie 0 : Vue d’ensemble et prérequis
 
 ## 0.1 Ce que vous allez construire
 
-Pour tester le guide Microsoft Purview, vous avez besoin d'un tenant Microsoft 365 configuré avec :
+Pour tester le guide Microsoft Purview, vous avez besoin d’un tenant Microsoft 365 configuré avec :
 
-- Un tenant cloud (pas de serveur local, pas d'Active Directory on-premises)
+- Un tenant cloud (pas de serveur local, pas d’Active Directory on-premises)
 
 - 15 utilisateurs répartis en 4 départements
 
 - 7 groupes de sécurité (4 standards + 3 mail-enabled pour Purview)
 
-- 5 sites SharePoint avec des permissions par département
+- 6 sites SharePoint : 5 sites avec des permissions par département et le site Transmission externe
 
-- L'audit Microsoft 365 activé (requis par Purview)
+- L’audit Microsoft 365 activé (requis par Purview)
 
-> **⚠️ CE DOCUMENT NE COUVRE PAS** La configuration Purview elle-même, c'est l'objet du guide séparé. Veeam, les sauvegardes, les imprimantes, ou Intune. La configuration Conditional Access avancée ou BitLocker.
+> **⚠️ CE DOCUMENT NE COUVRE PAS :** la configuration Purview elle-même (objet du guide séparé), Veeam, les sauvegardes, les imprimantes, Intune, ni la configuration avancée de l’accès conditionnel ou de BitLocker.
 
-> **IMPORTANT : POC VS ENVIRONNEMENT DE PRODUCTION** Cette préparation de tenant est volontairement simplifiée pour un POC. Certaines décisions (partage externe, compte admin unique, absence de séparation des rôles) NE DOIVENT PAS être reproduites telles quelles en production sans validation sécurité et juridique.
+> **IMPORTANT : POC ET ENVIRONNEMENT DE PRODUCTION :** cette préparation de tenant est volontairement simplifiée pour un POC. Certaines décisions (partage externe, compte admin unique, absence de séparation des rôles) ne doivent pas être reproduites telles quelles en production sans validation sécurité et juridique.
 
 ## 0.2 Comptes nécessaires avant de commencer
 
@@ -72,8 +72,8 @@ Préparez ce tableau. Remplacez demo.ch par votre domaine réel si vous en avez 
 | Finance 2 | finance2@demo.ch | GRP-Finances | GRP-Finances-Purview |
 | Standard 1 à 8 | standard1@demo.ch … standard8@demo.ch | GRP-Standards | (aucun) |
 
-> **ℹ️ POURQUOI DEUX TYPES DE GROUPES ?** GRP-Direction / GRP-RH / GRP-Finances : groupes de sécurité standard, utilisés pour les permissions SharePoint. GRP-Direction-Purview / GRP-RH-Purview / GRP-Finances-Purview : groupes mail-enabled, requis par Azure RMS pour le chiffrement des étiquettes de sensibilité Purview. Les groupes standards NE PEUVENT PAS être utilisés pour le chiffrement. Ce n'est pas interchangeable.
+> **ℹ️ POURQUOI DEUX TYPES DE GROUPES ?** GRP-Direction / GRP-RH / GRP-Finances : groupes de sécurité standard, utilisés pour les permissions SharePoint. GRP-Direction-Purview / GRP-RH-Purview / GRP-Finances-Purview : groupes mail-enabled, requis par Azure RMS pour le chiffrement des étiquettes de sensibilité Purview. Les groupes standards ne peuvent pas être utilisés pour le chiffrement : les deux types ne sont pas interchangeables.
 
 ---
 
-[← Retour à l'index](../) | [Préparation : Création du tenant Microsoft 365 →](prep-01-creation-tenant.html)
+[← Retour à l’index](../) | [Préparation : Création du tenant Microsoft 365 →](prep-01-creation-tenant.html)

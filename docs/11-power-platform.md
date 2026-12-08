@@ -28,8 +28,9 @@ lang: fr
 
 # Partie 10 : Gouvernance Copilot Studio et Power Platform
 
-Cette partie couvre la gouvernance des agents Copilot Studio et des connecteurs Power Platform. Commencez par la section 10.2 (inventaire) avant d’appliquer la section 10.1 (blocage), la politique DLP connecteur s’active immédiatement et sans mode simulation. Les sections 10.2 et 10.3 s’appliquent aussi si des agents sont déjà publiés ou en cours de construction.
-## 10.1 Politiques DLP connecteur : inclus Business Premium
+Cette partie couvre la gouvernance des agents Copilot Studio et des connecteurs Power Platform. Commencez par la section 10.2 (inventaire) avant d’appliquer la section 10.1 (blocage) : la politique DLP connecteur s’active immédiatement et sans mode simulation. Les sections 10.2 et 10.3 s’appliquent aussi si des agents sont déjà publiés ou en cours de construction.
+
+## 10.1 Politiques DLP connecteur, incluses dans Business Premium
 
 La politique DLP connecteur Power Platform définit quels connecteurs sont autorisés dans les flux Power Automate et agents Copilot Studio. Elle est indépendante de Purview et se configure dans le Power Platform Admin Center.
 
@@ -53,13 +54,15 @@ Page 2 : Bloquer (via 3 points ⋮) : HTTP, HTTP Webhook, HTTP with Microsoft En
 
 ℹ️ **Tout le reste :** les 1620+ connecteurs restants (Dynamics 365, Azure, Salesforce, canaux Copilot Studio, etc.) restent en Non professionnel par défaut. Ne les touchez pas.
 
-Page 3 : Connecteurs personnalisés : laissez la règle par défaut Ordre 1 / Ignorer / * → Suivant.
+Page 3 : Connecteurs personnalisés : modifiez la règle par défaut Ordre 1 / * : remplacez **Ignorer** par **Non professionnel** → Suivant.
+
+ℹ️ **Pourquoi pas « Ignorer » :** avec Ignorer, cette politique ne classe pas les connecteurs personnalisés, qui peuvent alors être combinés avec les connecteurs Microsoft 365 classés Entreprise dans une même application ou un même flux. Classés Non professionnel, ils restent utilisables, mais séparés des données de l’entreprise. Un connecteur personnalisé validé par l’administrateur peut ensuite être classé explicitement Entreprise, par une règle de motif d’URL placée avant la règle `*`. Variante plus stricte : classer `*` en Bloqué et autoriser au cas par cas les connecteurs approuvés.
 
 Page 4 : Étendue : sélectionnez Ajouter tous les environnements → Suivant.
 
 Page 5 : Revoir : vérifiez (10) Entreprise, (1620+) Hors entreprise, (6) Bloqué, Étendue = Ajouter tous les environnements. Cliquez sur Créer une stratégie. La politique est active immédiatement.
 
-## 10.2 Inventaire des agents et flux existants, inclus Business Premium
+## 10.2 Inventaire des agents et flux existants, inclus dans Business Premium
 
 Avant d’appliquer la politique DLP connecteur, inventoriez les flux Power Automate et agents Copilot Studio existants pour confirmer qu’aucun n’utilise un connecteur qui sera bloqué.
 
@@ -75,9 +78,13 @@ admin.powerplatform.microsoft.com → icône Gérer → Copilot Studio → ongle
 
 ℹ️ **Tenant Axonix SA :** 0 assistant Copilot Studio. Appliquez la politique de la section 10.1 maintenant : elle protège le tenant avant que le premier agent soit créé.
 
+Connecteurs personnalisés
+
+Dans chaque environnement, recensez les connecteurs personnalisés existants (Power Automate ou Power Apps → Connecteurs personnalisés) et les flux qui les utilisent. Après la politique de la section 10.1, ils sont classés Non professionnel : un flux qui combine un connecteur personnalisé et un connecteur Microsoft 365 cessera de fonctionner. Pour un connecteur personnalisé de confiance, ajoutez une règle Entreprise pour son URL avant d’activer la politique.
+
 ⚠️ **Si un flux ou agent utilise HTTP :** contactez son propriétaire. Demandez si une alternative Microsoft 365 (SharePoint, Exchange, Teams) peut le remplacer. Appliquez la politique après migration.
 
-## 10.3 Managed Environments. Power Apps Premium requis
+## 10.3 Managed Environments : Power Apps Premium requis
 
 Les Managed Environments nécessitent une licence Power Apps Premium ou Power Automate Premium : hors périmètre Business Premium + Purview Suite. Avec Business Premium, vous pouvez néanmoins restreindre qui peut créer des environnements.
 

@@ -14,8 +14,8 @@ Ce dépôt contient une **procédure technique complète**, pas à pas, pour con
 - la conformité à la **nLPD suisse**.
 
 > **Message clé**  
-> La sécurité de Copilot et des données sensibles n'est **pas un problème de licence**.  
-> C'est un **problème d'architecture et de configuration**.
+> La sécurité de Copilot et des données sensibles n’est **pas un problème de licence**.  
+> C’est un **problème d’architecture et de configuration**.
 
 ---
 
@@ -42,12 +42,12 @@ Ce dépôt fournit un **environnement de test complet et reproductible** publié
 
 ### 1️⃣ Documentation en ligne (GitHub Pages)
 
-Le guide est consultable directement en ligne à l'adresse :  
+Le guide est consultable directement en ligne à l’adresse :  
 🌐 https://doit4everyone.github.io/microsoft-purview-configuration-2026-nLPD/
 
 Il comprend **23 pages** organisées en deux parties :
 
-**Préparation du tenant** (8 chapitres) : création du tenant Microsoft 365, groupes Entra ID, comptes utilisateurs, sites SharePoint, activation de l'audit et déploiement des fichiers de démonstration.
+**Préparation du tenant** (8 chapitres) : création du tenant Microsoft 365, groupes Entra ID, comptes utilisateurs, sites SharePoint, activation de l’audit et déploiement des fichiers de démonstration.
 
 **Configuration Purview** (14 chapitres) : étiquettes de sensibilité, SIT personnalisés suisses (AVS, IBAN, données médicales), auto-labelling, politiques DLP, DSPM for AI, Endpoint DLP, Insider Risk Management, eDiscovery Premium, Communication Compliance, gouvernance SharePoint et Power Platform.
 
@@ -57,7 +57,7 @@ Le site utilise Jekyll avec le thème `jekyll-theme-minimal`.
 
 ### 2️⃣ Données de démonstration pour les tests
 - **`FICHIERS_DEMO_AXONIX.zip`**  
-  Une archive ZIP contenant des **fichiers de démonstration d'une société fictive (Axonix SA)**, utilisés tout au long de la procédure :
+  Une archive ZIP contenant des **fichiers de démonstration d’une société fictive (Axonix SA)**, utilisés tout au long de la procédure :
   - documents RH,
   - fichiers financiers,
   - contenus internes et confidentiels.
@@ -113,7 +113,7 @@ La configuration proposée répond notamment aux exigences suivantes :
 - art. 8 nLPD : mesures techniques et organisationnelles
 - art. 24 nLPD : annonce au PFPDT des violations de la sécurité des données présentant vraisemblablement un risque élevé
 
-L'auditabilité et la preuve de conformité sont des **objectifs centraux**.
+L’auditabilité et la preuve de conformité sont des **objectifs centraux**.
 
 ---
 
@@ -149,7 +149,7 @@ via la plateforme Ko-fi :
 👉 **[Soutenir le projet sur Ko-fi](https://ko-fi.com/doit4everyone)**
 
 Aucune contrepartie, aucun service associé et aucune différence de traitement
-n'est liée à ce soutien.
+n’est liée à ce soutien.
 
 ## 🧭 Accès rapide
 
