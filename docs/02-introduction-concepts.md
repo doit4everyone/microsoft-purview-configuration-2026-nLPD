@@ -40,7 +40,7 @@ Microsoft 365 Copilot respecte les permissions d’accès aux données (SharePoi
 
 ⚠️ Point critique : permissions et accès aux données
 
-Microsoft Purview ne modifie pas les permissions d’accès aux données. Si un document est accessible à un utilisateur (via SharePoint, OneDrive ou Teams), il reste accessible indépendamment de son étiquette. En présence de sur-partage (ex : site SharePoint ouvert à tous), les données peuvent être exploitées par les utilisateurs et par Copilot, même si elles sont classifiées. Une gouvernance des accès (principe du moindre privilège) est indispensable en complément de Purview. La Partie 11 de ce guide explique comment la mettre en place dans SharePoint.
+Microsoft Purview ne corrige pas automatiquement les permissions SharePoint existantes. Les étiquettes de conteneur peuvent appliquer des restrictions aux sites et aux groupes (étiquette 3a), et les étiquettes de fichiers avec chiffrement RMS limitent qui peut ouvrir le contenu (étiquettes 3b, 4 et 5). Ces mécanismes complètent les permissions SharePoint, mais ne remplacent pas une gouvernance cohérente des accès : un document non chiffré reste accessible à quiconque a accès à son emplacement. En présence de sur-partage (ex : site SharePoint ouvert à tous), les données peuvent être exploitées par les utilisateurs et par Copilot, même si elles sont classifiées. Une gouvernance des accès (principe du moindre privilège) est indispensable en complément de Purview. La Partie 11 de ce guide explique comment la mettre en place dans SharePoint.
 
 ⚠️ Limites connues de la solution
 

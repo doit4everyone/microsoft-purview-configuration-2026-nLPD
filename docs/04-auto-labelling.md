@@ -52,7 +52,7 @@ Faites défiler la liste des catégories → sélectionnez Personnaliser → Sui
 
 **Étape 2 : Nommer votre stratégie**
 
-Nom : **Auto-Label-RH-Sensible** | Description : Détecte automatiquement les numéros AVS et données médicales dans SharePoint (sauf Finances et Transmission externe), OneDrive et Exchange. → **Suivant**
+Nom : **Auto-Label-RH-Sensible** | Description : Détecte automatiquement les numéros AVS et données médicales dans SharePoint (sauf Finances, Direction et Transmission externe), OneDrive et Exchange. → **Suivant**
 
 **Étape 3 : Choisir une étiquette à appliquer automatiquement**
 
@@ -64,7 +64,7 @@ Laissez sur Répertoire complet → **Suivant**
 
 **Étape 5 : Choisir les emplacements**
 
-Activez les trois emplacements : Courrier Exchange (Tous utilisateurs et groupes), Sites SharePoint : Modifier → Exclure → saisir https://demo.sharepoint.com/sites/Finances → + → saisir https://demo.sharepoint.com/sites/Transmissionexterne → + → Terminé, Comptes OneDrive (Tous utilisateurs et groupes). Le site Transmission externe est exclu parce qu’il est géré par une DLP dédiée : l’étiquette 4 - RH-Confidentiel ne doit pas s’y appliquer automatiquement. Le site Finances est exclu parce qu’il est traité par la stratégie 2 (voir l’encadré « Pourquoi cloisonner les stratégies par site » ci-dessous). Azure Storage : laisser désactivé. Cliquez sur **Suivant**
+Activez les trois emplacements : Courrier Exchange (Tous utilisateurs et groupes), Sites SharePoint : Modifier → Exclure → saisir https://demo.sharepoint.com/sites/Finances → + → saisir https://demo.sharepoint.com/sites/Transmissionexterne → + → saisir https://demo.sharepoint.com/sites/direction → + → Terminé, Comptes OneDrive (Tous utilisateurs et groupes). Le site Transmission externe est exclu parce qu’il est géré par une DLP dédiée : l’étiquette 4 - RH-Confidentiel ne doit pas s’y appliquer automatiquement. Le site Finances est exclu parce qu’il est traité par la stratégie 2 (voir l’encadré « Pourquoi cloisonner les stratégies par site » ci-dessous). Le site Direction est exclu parce que ses documents portent l’étiquette 3b, appliquée manuellement : avec le réglage « Tous les emplacements » de l’étape 8, l’étiquette 4, de priorité supérieure, remplacerait l’étiquette 3b d’un document contenant un numéro AVS, et le rendrait lisible par le groupe RH hors du site. Azure Storage : laisser désactivé. Cliquez sur **Suivant**
 
 **Étape 6 : Configurer des règles**
 
@@ -130,12 +130,12 @@ Une seule règle : Nom : **Règle-IBAN** | Le contenu contient → Nom du groupe
 >
 > | **Stratégie** | **SharePoint** | **Exchange / OneDrive** |
 > | --- | --- | --- |
-> | Auto-Label-RH-Sensible (AVS, médical → 4) | Tous les sites sauf Finances et Transmission externe | Tous |
+> | Auto-Label-RH-Sensible (AVS, médical → 4) | Tous les sites sauf Finances, Direction et Transmission externe | Tous |
 > | Auto-Label-Finances-IBAN (IBAN → 5) | Site Finances uniquement | Désactivés |
 >
 > La stratégie RH reste ainsi un filet de sécurité : un document contenant des numéros AVS déposé par erreur sur l’Intranet ou le site Communication reçoit l’étiquette 4.
 >
-> ⚠️ **Le cloisonnement ne concerne que les stratégies côté service.** Les conditions d’auto-étiquetage configurées directement dans l’étiquette 4 (Partie 2, étapes 12 à 16) s’appliquent dans Word, Excel et Outlook, quel que soit le site. Un document sans étiquette du site Finances ou Direction contenant un numéro AVS peut donc recevoir l’étiquette 4 lors de son édition : les membres Finances perdraient alors l’accès à ce document ; la Direction le conserve, puisqu’elle figure dans l’étiquette 4. Vérifiez ce cas lors des tests, et placez les documents contenant des numéros AVS dans le site RH.
+> ⚠️ **Le cloisonnement ne concerne que les stratégies côté service.** Les conditions d’auto-étiquetage configurées directement dans l’étiquette 4 (Partie 2, étapes 12 à 16) s’appliquent dans Word, Excel et Outlook, quel que soit le site. Un document sans étiquette du site Finances ou Direction contenant un numéro AVS peut donc recevoir l’étiquette 4 lors de son édition : les membres Finances perdraient alors l’accès à ce document ; la Direction le conserve, puisqu’elle figure dans l’étiquette 4. Un document déjà étiqueté à la main (par exemple 3b) garde son étiquette : l’étiquetage automatique ne remplace pas une étiquette appliquée manuellement, sauf réglage contraire dans une stratégie côté service. Vérifiez ce cas lors des tests, et placez les documents contenant des numéros AVS dans le site RH.
 >
 > ⚠️ **Risque résiduel assumé :** un IBAN hors du site Finances ne reçoit pas d’étiquette automatique. La politique DLP de la section 4.2 (règle Bloquer-IBAN-Externe) le bloque néanmoins lors d’un envoi ou d’un partage externe depuis Exchange, SharePoint, OneDrive ou Teams ; sur le site Transmission externe, il est surveillé sans blocage (section 4.3). En revanche, un IBAN déposé sur l’Intranet reste lisible par les collaborateurs internes, sans chiffrement. Ce compromis est volontaire : un IBAN seul est moins sensible qu’un numéro AVS ou une donnée médicale.
 
